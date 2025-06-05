@@ -22,7 +22,7 @@ struct AppetizerTabView: View {
                 .tabItem {
                     Label("Order", systemImage: "bag")
                 }
-        }.tint(Color("brandPrimary"))
+        }.tint(.brandPrimary)
     }
 }
 
