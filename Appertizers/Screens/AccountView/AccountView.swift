@@ -9,14 +9,32 @@ import SwiftUI
 
 struct AccountView: View {
     @StateObject var viewModel = AccountViewModel()
+    @FocusState private var focusedTextField: FormTextField?
+    
+    enum FormTextField{
+        case firstName
+        case lastName
+        case email
+    }
 
     var body: some View {
         NavigationView {
             Form {
                 Section(header: Text("Personal Info")) {
                     TextField("First Name", text: $viewModel.user.firstName)
+                        .focused($focusedTextField, equals: FormTextField.firstName)
+                        .onSubmit {focusedTextField = .lastName}
+                        .submitLabel(.next)
+                    
                     TextField("Last Name", text: $viewModel.user.lastName)
+                        .focused($focusedTextField, equals: FormTextField.lastName)
+                        .onSubmit {focusedTextField = .email }
+                        .submitLabel(.next)
+                    
                     TextField("Email Name", text: $viewModel.user.email)
+                        .focused($focusedTextField, equals: FormTextField.email)
+                        .onSubmit {focusedTextField = nil }
+                        .submitLabel(.continue)
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -36,6 +54,11 @@ struct AccountView: View {
 
             }
             .navigationTitle("👤 Account")
+            .toolbar{
+                ToolbarItemGroup(placement: .keyboard) {
+                    Button("Dismiss"){ focusedTextField = nil }
+                }
+            }
         }
         .onAppear {
             viewModel.retrievedUserData()
