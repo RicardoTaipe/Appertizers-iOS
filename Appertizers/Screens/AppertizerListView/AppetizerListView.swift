@@ -14,12 +14,15 @@ struct AppetizerListView: View {
         ZStack {
             NavigationView {
                 List(viewModel.appetizers) { appetizer in
-                    AppetizerListCell(appetizer: appetizer).onTapGesture {
+                    AppetizerListCell(appetizer: appetizer)
+                        .listRowSeparator(.hidden)
+                        .onTapGesture {
                         viewModel.selectedAppetizer = appetizer
                         viewModel.isShowingDetail = true
                     }
                 }.navigationTitle("🍟 Appetizers")
-                    .disabled(viewModel.isShowingDetail)
+                    .listStyle(.plain)
+                .disabled(viewModel.isShowingDetail)
             }.onAppear {
                 viewModel.getAppetizers()
             }.blur(radius: viewModel.isShowingDetail ? 20 : 0)
