@@ -24,7 +24,7 @@ struct LoadingView: View {
     var body: some View {
         ZStack {
             Color(.systemBackground).ignoresSafeArea()
-            ActivityIndicator()
+            ProgressView().progressViewStyle(.circular).tint(.brandPrimary).scaleEffect(2)
         }
     }
 }
