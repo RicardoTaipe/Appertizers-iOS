@@ -28,12 +28,11 @@ final class AccountViewModel: ObservableObject {
     }
 
     func retrievedUserData() {
-        if let userData = userData {
-            do {
-                user = try JSONDecoder().decode(User.self, from: userData)
-            } catch {
-                alertItem = AlertContext.invalidUserData
-            }
+        guard let userData else { return }
+        do {
+            user = try JSONDecoder().decode(User.self, from: userData)
+        } catch {
+            alertItem = AlertContext.invalidUserData
         }
     }
 
@@ -53,3 +52,4 @@ final class AccountViewModel: ObservableObject {
         return true
     }
 }
+ 
